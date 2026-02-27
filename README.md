@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CAMS - Clinic Appointment Management System
 
-## Getting Started
+A production-ready full-stack medical clinic appointment management system built with Next.js 14, Convex backend, and TypeScript.
 
-First, run the development server:
+## Features
+
+✅ **Authentication** - Email/password login with role-based access (Admin, Doctor, Receptionist)
+✅ **Appointments** - Create, view, and manage clinic appointments
+✅ **Patients** - Patient database with search and medical records
+✅ **Staff Schedule** - View staff availability and working hours
+✅ **Billing** - Invoice tracking and payment status
+✅ **Multi-currency** - Support for USD, JPY, and CNY
+✅ **Responsive Design** - Works on desktop and mobile
+✅ **Type-Safe** - Full TypeScript support
+
+## Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Backend**: Convex (serverless database + functions)
+- **Auth**: Convex Auth with email/password
+- **UI**: shadcn/ui + Tailwind CSS v4
+- **Validation**: Zod
+- **Deployment**: Vercel
+
+## Quick Start
+
+### 1. Install Dependencies
+
+```bash
+npm install
+```
+
+### 2. Set Up Environment Variables
+
+Copy `.env.example` to `.env.local`:
+
+```bash
+cp .env.example .env.local
+```
+
+### 3. Initialize Convex
+
+Run the Convex development server:
+
+```bash
+npx convex dev
+```
+
+This will generate your `NEXT_PUBLIC_CONVEX_URL` and `CONVEX_DEPLOYMENT`. Copy these into `.env.local`.
+
+### 4. Run Development Server
+
+In a new terminal:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Login
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Demo Credentials:**
+- Email: `admin@clinic.com`
+- Password: `admin123`
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+convex/          # Backend functions and database schema
+├── schema.ts        # Database tables
+├── appointments.ts  # Appointment queries/mutations
+├── patients.ts      # Patient management
+├── staff.ts         # Staff listing
+└── billing.ts       # Invoice management
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+src/app/
+├── (auth)/login     # Login page
+└── (dashboard)/     # Protected dashboard pages
+    ├── appointments/
+    ├── patients/
+    ├── schedule/
+    └── billing/
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Role-Based Access Control
 
-## Deploy on Vercel
+| Feature | Admin | Doctor | Receptionist |
+|---------|-------|--------|--------------|
+| View Appointments | ✓ | ✓ | ✓ |
+| Create Appointment | ✓ | ✗ | ✓ |
+| Delete Appointment | ✓ | ✗ | ✗ |
+| View Patients | ✓ | ✓ | ✓ |
+| Edit Patient | ✓ | ✓ | ✗ |
+| View Billing | ✓ | ✗ | ✓ |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment to Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push to GitHub
+2. Import repo on [vercel.com](https://vercel.com)
+3. Add environment variables
+4. Deploy!
+
+See detailed deployment guide in this README or check the [plan file](../.claude/plans/zazzy-moseying-mango.md).
+
+## Security Features
+
+✅ Password hashing
+✅ Session-based authentication
+✅ Role-based access control
+✅ HTTPS enforced
+✅ Input validation
+✅ Middleware route protection
+
+## Next Steps
+
+- [ ] Add i18n translations
+- [ ] Create admin user dashboard
+- [ ] Add email notifications
+- [ ] Implement audit logging
+- [ ] Add appointment scheduling UI
+
+## Support
+
+Check the [Convex docs](https://docs.convex.dev) or [Next.js docs](https://nextjs.org/docs) for help.
